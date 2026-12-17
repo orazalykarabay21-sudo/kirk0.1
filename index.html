@@ -53,7 +53,6 @@
         0 0 20px rgba(0, 240, 255, 0.45);
     }
 
-    /* Вертикальный мобильный корпус автомата с 9:16 ощущением на десктопе */
     .phone-cabinet {
       width: 100%;
       height: 100dvh;
@@ -77,7 +76,6 @@
       }
     }
 
-    /* Контейнер 3D-сцены */
     #sceneViewport {
       position: relative;
       flex: 1 1 auto;
@@ -92,7 +90,6 @@
       height: 100%;
     }
 
-    /* Физические кнопки управления под большой палец */
     .dpad-btn {
       background: linear-gradient(180deg, #2d3661 0%, #181d38 100%);
       border: 1.5px solid rgba(0, 240, 255, 0.35);
@@ -148,7 +145,6 @@
       box-shadow: 0 1px 0 #754e00;
     }
 
-    /* Выдвижной ящик трофеев */
     .drawer-backdrop {
       background: rgba(3, 4, 12, 0.72);
       backdrop-filter: blur(5px);
@@ -167,7 +163,6 @@
 </head>
 <body>
   <div class="phone-cabinet">
-    <!-- Компактная верхняя панель HUD -->
     <header class="shrink-0 px-3 pt-2.5 pb-2 bg-slate-950/85 border-b border-white/10 flex items-center justify-between gap-2 z-20">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500 via-purple-500 to-cyan-400 flex items-center justify-center shrink-0 shadow-md shadow-pink-500/30">
@@ -183,7 +178,6 @@
         </div>
       </div>
 
-      <!-- Счётчики и быстрые кнопки -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button
           id="coinBtn"
@@ -216,24 +210,29 @@
       </div>
     </header>
 
-    <!-- 3D Витрина с углом обзора и переключателем камеры -->
     <main id="sceneViewport">
-      <!-- Переключатель ракурса камеры прямо в верхнем углу 3D-окна -->
-      <div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between pointer-events-none">
+      <div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-1.5 pointer-events-none">
         <div class="pointer-events-auto flex items-center gap-1 bg-slate-950/75 backdrop-blur-md border border-cyan-400/30 rounded-xl p-1">
+          <button
+            id="camFrontBtn"
+            type="button"
+            class="px-2 py-1 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition cursor-pointer"
+          >
+            Спереди
+          </button>
           <button
             id="cam34Btn"
             type="button"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition cursor-pointer"
+            class="px-2 py-1 rounded-lg text-[11px] font-bold text-cyan-200 hover:bg-white/10 transition cursor-pointer"
           >
-            3/4 Глубокий
+            3/4
           </button>
           <button
             id="camSideBtn"
             type="button"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-cyan-200 hover:bg-white/10 transition cursor-pointer"
+            class="px-2 py-1 rounded-lg text-[11px] font-bold text-cyan-200 hover:bg-white/10 transition cursor-pointer"
           >
-            Боковой / Глубина
+            Бок
           </button>
         </div>
 
@@ -242,24 +241,21 @@
         </div>
       </div>
 
-      <!-- Плавающее тост-уведомление внутри витрины -->
       <div
         id="toastBox"
         class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-slate-950/90 border border-pink-400/50 text-xs font-semibold text-white shadow-lg whitespace-nowrap"
       ></div>
     </main>
 
-    <!-- Эргономичная нижняя панель управления для телефона -->
     <footer class="shrink-0 px-3 pt-2.5 pb-3 bg-slate-950/90 border-t border-cyan-400/20 z-20">
       <div class="grid grid-cols-12 gap-2.5 items-center">
-        <!-- Крестовина / кнопки X и Z глубины -->
         <div class="col-span-7 grid grid-cols-3 gap-1.5">
           <div></div>
           <button
             id="ctrlBack"
             type="button"
             class="dpad-btn h-11 rounded-xl flex flex-col items-center justify-center text-purple-200 font-bold cursor-pointer"
-            aria-label="Вглубь (назад по Z)"
+            aria-label="Вглубь (дальше по Z)"
           >
             <span class="text-sm leading-none">▲</span>
             <span class="text-[9px] tracking-wider mt-0.5">ВПЕРЁД Z</span>
@@ -280,7 +276,7 @@
             id="ctrlFront"
             type="button"
             class="dpad-btn h-11 rounded-xl flex flex-col items-center justify-center text-purple-200 font-bold cursor-pointer"
-            aria-label="К себе (вперёд по Z)"
+            aria-label="К себе (ближе по Z)"
           >
             <span class="text-sm leading-none">▼</span>
             <span class="text-[9px] tracking-wider mt-0.5">НАЗАД Z</span>
@@ -297,7 +293,6 @@
           </button>
         </div>
 
-        <!-- Большая кнопка захвата ХВАТИТЬ -->
         <div class="col-span-5 flex flex-col items-stretch justify-center">
           <button
             id="ctrlGrab"
@@ -311,7 +306,6 @@
       </div>
     </footer>
 
-    <!-- Выдвижной drawer коллекции трофеев -->
     <div id="trophyDrawer" class="hidden fixed inset-0 z-40 drawer-backdrop flex items-end justify-center">
       <div class="w-full max-w-[480px] max-h-[76dvh] bg-slate-900 border-t-2 border-pink-500/60 rounded-t-3xl p-4 flex flex-col shadow-2xl">
         <div class="flex items-center justify-between pb-3 border-b border-white/10">
@@ -358,13 +352,6 @@
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * КРАН-МАШИНА 3D — МОБИЛЬНЫЙ АРКАДНЫЙ АВТОМАТ (THREE.JS + WEB AUDIO API)
-     * =========================================================================
-     */
-
-    // --- 1. СИНТЕЗАТОР ЗВУКОВ WEB AUDIO API ---
     const SoundFX = (() => {
       let ctx = null;
       let muted = false;
@@ -431,17 +418,24 @@
       };
     })();
 
-    // --- 2. КАТАЛОГ 3D-ИГРУШЕК ---
     const TOY_CATALOG = [
-      { type: 'bear', name: 'Плюшевый мишка', icon: '🧸', points: 200, weight: 0.42, color: 0xd97706, accent: 0xfef3c7, radius: 0.44 },
-      { type: 'robot', name: 'Мини-робот', icon: '🤖', points: 260, weight: 0.48, color: 0x38bdf8, accent: 0xf43f5e, radius: 0.43 },
-      { type: 'cartridge', name: 'Ретро-картридж', icon: '🕹️', points: 220, weight: 0.36, color: 0x8b5cf6, accent: 0xfacc15, radius: 0.42 },
-      { type: 'star', name: 'Звезда-кристалл', icon: '⭐', points: 150, weight: 0.25, color: 0xfacc15, accent: 0xfef08a, radius: 0.40 },
-      { type: 'duck', name: 'Утёнок', icon: '🐥', points: 160, weight: 0.28, color: 0xfde047, accent: 0xf97316, radius: 0.40 },
-      { type: 'goldBot', name: 'Золотой бот', icon: '👑', points: 500, weight: 0.62, color: 0xffd60a, accent: 0x00f0ff, radius: 0.46 }
+      { type: 'bear', name: 'Плюшевый мишка', icon: '🧸', points: 200, weight: 0.36, color: 0xd97706, accent: 0xfef3c7, radius: 0.46 },
+      { type: 'robot', name: 'Мини-робот', icon: '🤖', points: 260, weight: 0.42, color: 0x38bdf8, accent: 0xf43f5e, radius: 0.45 },
+      { type: 'cartridge', name: 'Ретро-картридж', icon: '🕹️', points: 220, weight: 0.32, color: 0x8b5cf6, accent: 0xfacc15, radius: 0.44 },
+      { type: 'star', name: 'Звезда-кристалл', icon: '⭐', points: 150, weight: 0.22, color: 0xfacc15, accent: 0xfef08a, radius: 0.42 },
+      { type: 'duck', name: 'Утёнок', icon: '🐥', points: 160, weight: 0.24, color: 0xfde047, accent: 0xf97316, radius: 0.42 },
+      { type: 'goldBot', name: 'Золотой бот', icon: '👑', points: 500, weight: 0.52, color: 0xffd60a, accent: 0x00f0ff, radius: 0.48 }
     ];
 
-    // --- 3. СОСТОЯНИЕ И DOM ---
+    const CHAMBER = {
+      width: 5.4,
+      depth: 5.0,
+      height: 4.1,
+      floorY: -1.55,
+      railY: 1.55,
+      chuteCenter: { x: -1.85, z: 1.55, radius: 0.82 }
+    };
+
     const state = {
       coins: 5,
       score: 0,
@@ -452,21 +446,12 @@
       cableLen: 0.75,
       minCable: 0.75,
       maxCable: 2.55,
-      cameraMode: '34', // '34' | 'SIDE'
+      cameraMode: 'FRONT', // 'FRONT' | '34' | 'SIDE'
       grabbed: null,
       phaseTimer: 0,
       lastStepTime: 0,
       held: new Set(),
       keys: new Set()
-    };
-
-    const CHAMBER = {
-      width: 5.4,
-      depth: 5.0,
-      height: 4.1,
-      floorY: -1.55,
-      railY: 1.55,
-      chuteCenter: { x: -1.85, z: 1.55, radius: 0.78 }
     };
 
     const ui = {
@@ -483,6 +468,7 @@
       emptyTrophyHint: document.getElementById('emptyTrophyHint'),
       respawnToysBtn: document.getElementById('respawnToysBtn'),
       resetProgressBtn: document.getElementById('resetProgressBtn'),
+      camFrontBtn: document.getElementById('camFrontBtn'),
       cam34Btn: document.getElementById('cam34Btn'),
       camSideBtn: document.getElementById('camSideBtn'),
       ctrlGrab: document.getElementById('ctrlGrab'),
@@ -509,12 +495,27 @@
       ui.ctrlGrab.disabled = state.phase !== 'IDLE';
     }
 
-    // --- 4. ИНИЦИАЛИЗАЦИЯ THREE.JS СЦЕНЫ ---
     const hasThree = typeof window.THREE !== 'undefined';
     let scene, camera, renderer;
     let clawGroup, trolleyXGroup, cableMesh, clawProngs = [];
+    let aimRing, aimBeam;
     let toys3D = [];
+    let fallingToys = [];
     let particles3D = [];
+
+    function disposeObject3D(root) {
+      if (!root) return;
+      root.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) {
+            obj.material.forEach((m) => m.dispose && m.dispose());
+          } else if (obj.material.dispose) {
+            obj.material.dispose();
+          }
+        }
+      });
+    }
 
     function buildToyMesh(spec) {
       const group = new THREE.Group();
@@ -531,13 +532,11 @@
       const matDark = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.6 });
 
       if (spec.type === 'bear' || spec.type === 'duck') {
-        // Тело
         const body = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 14), matMain);
         body.scale.set(1.05, 0.95, 0.95);
         body.position.y = 0.28;
         group.add(body);
 
-        // Голова
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), matMain);
         head.position.set(0, 0.64, 0.04);
         group.add(head);
@@ -561,36 +560,30 @@
         eyeR.position.x = 0.08;
         group.add(eyeL, eyeR);
       } else if (spec.type === 'robot' || spec.type === 'goldBot') {
-        // Корпус робота
         const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.44, 0.38), matMain);
         chassis.position.y = 0.24;
         group.add(chassis);
 
-        // Голова
         const head = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.28, 0.34), matMain);
         head.position.y = 0.62;
         group.add(head);
 
-        // Глаза-визор
         const visor = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.09, 0.05), matAccent);
         visor.position.set(0, 0.64, 0.18);
         group.add(visor);
 
-        // Антенна
         const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.18, 8), matAccent);
         stick.position.y = 0.84;
         const tip = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), matAccent);
         tip.position.y = 0.94;
         group.add(stick, tip);
       } else if (spec.type === 'cartridge') {
-        // Ретро-картридж
         const shell = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.56, 0.16), matMain);
         shell.position.y = 0.3;
         const sticker = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.28, 0.18), matAccent);
         sticker.position.set(0, 0.36, 0);
         group.add(shell, sticker);
       } else {
-        // Звезда / кристалл
         const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.34, 0), matMain);
         gem.position.y = 0.36;
         const ring = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.035, 8, 20), matAccent);
@@ -607,6 +600,37 @@
       });
 
       return group;
+    }
+
+    function applyCameraPreset() {
+      if (!camera) return;
+      if (state.cameraMode === 'FRONT') {
+        camera.position.set(0, 1.35, 6.65);
+        camera.lookAt(0, -0.35, 0.0);
+      } else if (state.cameraMode === '34') {
+        camera.position.set(4.35, 3.65, 6.25);
+        camera.lookAt(-0.15, -0.45, 0.0);
+      } else {
+        camera.position.set(6.9, 1.35, 0.35);
+        camera.lookAt(0, -0.4, 0.0);
+      }
+      updateCameraButtons();
+    }
+
+    function updateCameraButtons() {
+      const map = [
+        [ui.camFrontBtn, 'FRONT'],
+        [ui.cam34Btn, '34'],
+        [ui.camSideBtn, 'SIDE']
+      ];
+      map.forEach(([btn, mode]) => {
+        if (!btn) return;
+        const active = state.cameraMode === mode;
+        btn.classList.toggle('bg-cyan-400', active);
+        btn.classList.toggle('text-slate-950', active);
+        btn.classList.toggle('text-cyan-200', !active);
+        btn.classList.toggle('hover:bg-white/10', !active);
+      });
     }
 
     function initThreeScene() {
@@ -632,7 +656,14 @@
 
       ui.viewport.appendChild(renderer.domElement);
 
-      // Освещение глубокой витрины
+      renderer.domElement.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        setStatus('Потерян контекст 3D — обновляем...');
+      });
+      renderer.domElement.addEventListener('webglcontextrestored', () => {
+        setStatus('Наведи клешню на игрушку');
+      });
+
       const hemi = new THREE.HemisphereLight(0xa5f3fc, 0x3b0764, 0.95);
       scene.add(hemi);
 
@@ -650,26 +681,55 @@
       cyanRim.position.set(2.4, 0.6, -1.6);
       scene.add(cyanRim);
 
-      // Пол витрины
-      const floorGeo = new THREE.PlaneGeometry(CHAMBER.width, CHAMBER.depth);
-      const floorMat = new THREE.MeshStandardMaterial({
-        color: 0x1b1536,
-        roughness: 0.45,
-        metalness: 0.25
-      });
-      const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+      const floorMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(CHAMBER.width, CHAMBER.depth),
+        new THREE.MeshStandardMaterial({
+          color: 0x1b1536,
+          roughness: 0.45,
+          metalness: 0.25
+        })
+      );
       floorMesh.rotation.x = -Math.PI / 2;
       floorMesh.position.y = CHAMBER.floorY;
       floorMesh.receiveShadow = true;
       scene.add(floorMesh);
 
-      // Сетка на полу для оценки глубины Z
       const grid = new THREE.GridHelper(CHAMBER.width * 0.95, 8, 0x00f0ff, 0x312e81);
       grid.position.y = CHAMBER.floorY + 0.008;
       grid.scale.z = CHAMBER.depth / CHAMBER.width;
       scene.add(grid);
 
-      // Окно выдачи (drop chute) в переднем левом углу пола
+      // Прицельное кольцо на полу и луч под клешнёй
+      aimRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.32, 0.42, 28),
+        new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.85
+        })
+      );
+      aimRing.rotation.x = -Math.PI / 2;
+      aimRing.position.set(state.clawX, CHAMBER.floorY + 0.015, state.clawZ);
+      scene.add(aimRing);
+
+      const beamHeight = CHAMBER.railY - CHAMBER.floorY;
+      const beamGeo = new THREE.CylinderGeometry(0.03, 0.22, beamHeight, 14, 1, true);
+      beamGeo.translate(0, -beamHeight / 2, 0);
+      aimBeam = new THREE.Mesh(
+        beamGeo,
+        new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          transparent: true,
+          opacity: 0.09,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        })
+      );
+      aimBeam.position.set(state.clawX, CHAMBER.railY, state.clawZ);
+      scene.add(aimBeam);
+
+      // Окно выдачи
       const chuteRim = new THREE.Mesh(
         new THREE.TorusGeometry(CHAMBER.chuteCenter.radius, 0.08, 10, 28),
         new THREE.MeshStandardMaterial({
@@ -691,7 +751,7 @@
       chuteHole.position.set(CHAMBER.chuteCenter.x, CHAMBER.floorY + 0.015, CHAMBER.chuteCenter.z);
       scene.add(chuteHole);
 
-      // Неоновый каркас и прозрачные стенки витрины
+      // Каркас и задняя стенка
       const frameEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(CHAMBER.width, CHAMBER.height, CHAMBER.depth));
       const frameLines = new THREE.LineSegments(
         frameEdges,
@@ -712,7 +772,7 @@
       backWall.position.set(0, CHAMBER.floorY + CHAMBER.height / 2, -CHAMBER.depth / 2);
       scene.add(backWall);
 
-      // Направляющая по Z (двигается вдоль X вместе с кареткой)
+      // Каретка по X и Z + клешня
       const zBridgeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.25 });
       trolleyXGroup = new THREE.Group();
       trolleyXGroup.position.set(state.clawX, CHAMBER.railY, 0);
@@ -720,7 +780,6 @@
       const zBar = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, CHAMBER.depth - 0.4), zBridgeMat);
       trolleyXGroup.add(zBar);
 
-      // Подвижная каретка по Z и трос с трёхпалой клешнёй
       clawGroup = new THREE.Group();
       clawGroup.position.set(0, 0, state.clawZ);
 
@@ -730,7 +789,6 @@
       );
       clawGroup.add(carriage);
 
-      // Телескопический трос
       const cableGeo = new THREE.CylinderGeometry(0.025, 0.025, 1, 8);
       cableGeo.translate(0, -0.5, 0);
       cableMesh = new THREE.Mesh(
@@ -740,7 +798,6 @@
       cableMesh.scale.y = state.cableLen;
       clawGroup.add(cableMesh);
 
-      // Головка клешни и 3 зубца под углом 120°
       const clawHead = new THREE.Group();
       clawHead.position.y = -state.cableLen;
 
@@ -753,6 +810,7 @@
       const prongMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.75, roughness: 0.2 });
       const tipMat = new THREE.MeshStandardMaterial({ color: 0xff2a85, emissive: 0xff2a85, emissiveIntensity: 0.35 });
 
+      clawProngs = [];
       for (let i = 0; i < 3; i++) {
         const angle = (i * Math.PI * 2) / 3;
         const pivot = new THREE.Group();
@@ -776,20 +834,8 @@
       trolleyXGroup.add(clawGroup);
       scene.add(trolleyXGroup);
 
+      setProngsOpen(true);
       populateToys(15);
-    }
-
-    function applyCameraPreset() {
-      if (!camera) return;
-      if (state.cameraMode === '34') {
-        // Глубокий 3/4 ракурс сверху-сбоку для чёткого разделения переднего, среднего и дальнего рядов
-        camera.position.set(4.35, 3.65, 6.25);
-        camera.lookAt(-0.15, -0.45, 0.0);
-      } else {
-        // Боковой ракурс вдоль глубины Z
-        camera.position.set(6.9, 1.35, 0.35);
-        camera.lookAt(0, -0.4, 0.0);
-      }
     }
 
     function clearToys3D() {
@@ -797,20 +843,21 @@
         if (item.mesh && item.mesh.parent) {
           item.mesh.parent.remove(item.mesh);
         }
+        disposeObject3D(item.mesh);
       });
       toys3D = [];
     }
 
     function randomPitPosition(avoidChute = true) {
-      const halfX = CHAMBER.width * 0.38;
-      const halfZ = CHAMBER.depth * 0.38;
-      for (let attempt = 0; attempt < 20; attempt++) {
+      const halfX = CHAMBER.width * 0.37;
+      const halfZ = CHAMBER.depth * 0.37;
+      for (let attempt = 0; attempt < 24; attempt++) {
         const x = (Math.random() * 2 - 1) * halfX;
         const z = (Math.random() * 2 - 1) * halfZ;
         if (!avoidChute) return { x, z };
         const dx = x - CHAMBER.chuteCenter.x;
         const dz = z - CHAMBER.chuteCenter.z;
-        if (Math.hypot(dx, dz) > CHAMBER.chuteCenter.radius + 0.55) {
+        if (Math.hypot(dx, dz) > CHAMBER.chuteCenter.radius + 0.62) {
           return { x, z };
         }
       }
@@ -838,7 +885,6 @@
       if (!scene) return;
       clearToys3D();
 
-      // Распределяем по глубине (задний, средний и передний планы)
       const zBands = [-1.45, -0.25, 1.05];
       for (let i = 0; i < count; i++) {
         const spec = TOY_CATALOG[i % TOY_CATALOG.length];
@@ -846,8 +892,7 @@
         let x = (Math.random() * 2 - 1) * (CHAMBER.width * 0.37);
         const z = Math.max(-CHAMBER.depth * 0.4, Math.min(CHAMBER.depth * 0.4, bandZ));
 
-        // Избегаем попадания прямо на окно выдачи
-        if (Math.hypot(x - CHAMBER.chuteCenter.x, z - CHAMBER.chuteCenter.z) < CHAMBER.chuteCenter.radius + 0.5) {
+        if (Math.hypot(x - CHAMBER.chuteCenter.x, z - CHAMBER.chuteCenter.z) < CHAMBER.chuteCenter.radius + 0.55) {
           x = Math.min(CHAMBER.width * 0.37, x + 1.45);
         }
 
@@ -878,395 +923,451 @@
       }
     }
 
-    // --- 5. ЛОГИКА ЗАХВАТА, ПОДЪЁМА И ВЫДАЧИ ---
     function setProngsOpen(open) {
       clawProngs.forEach((prong) => {
-        prong.rotation.x = open ? -0.32 : 0.16;
+        prong.rotation.x = open ? -0.32 : 0.18;
       });
     }
 
-    function beginGrabSequence() {
+    function startGrabSequence() {
       if (state.phase !== 'IDLE') return;
       if (state.coins <= 0) {
-        SoundFX.slip();
-        setStatus('Нет монет! Нажми 🪙+ вверху');
-        showToast('Закончились монеты — нажми «🪙 +» для пополнения!');
+        showToast('Нет монет — нажми «🪙 +» вверху!');
+        setStatus('Пополни монеты для запуска');
         return;
       }
 
       state.coins -= 1;
-      syncHUD();
       state.phase = 'DESCENDING';
+      state.grabbed = null;
+      state.phaseTimer = 0;
       setProngsOpen(true);
       SoundFX.drop();
-      setStatus('Клешня опускается...');
+      setStatus('Опускаем клешню...');
+      syncHUD();
     }
 
-    function evaluateGrab() {
-      let closest = null;
+    function findClosestToy() {
+      let best = null;
       let bestDist = Infinity;
-
       for (const toy of toys3D) {
-        const dx = toy.x - state.clawX;
-        const dz = toy.z - state.clawZ;
-        const dist = Math.hypot(dx, dz);
-        if (dist <= toy.spec.radius + 0.42 && dist < bestDist) {
-          bestDist = dist;
-          closest = toy;
+        if (toy === state.grabbed) continue;
+        const d = Math.hypot(toy.x - state.clawX, toy.z - state.clawZ);
+        if (d <= toy.spec.radius + 0.32 && d < bestDist) {
+          best = toy;
+          bestDist = d;
         }
       }
-
-      if (!closest) {
-        state.grabbed = null;
-        setStatus('Мимо! Поднимаем клешню');
-        return;
-      }
-
-      // Точность попадания в центр и вес игрушки определяют шанс удержать её до окна выдачи
-      const accuracy = Math.max(0.2, 1 - bestDist / (closest.spec.radius + 0.45));
-      const holdChance = Math.min(0.94, Math.max(0.25, accuracy * (1.18 - closest.spec.weight * 0.55)));
-
-      state.grabbed = {
-        toy: closest,
-        holdChance,
-        droppedEarly: false
-      };
-      setStatus(`Захвачено: ${closest.spec.name}!`);
+      return { toy: best, dist: bestDist };
     }
 
-    function recordCaughtToy(spec) {
-      state.trophies.unshift(spec);
-      state.score += spec.points;
-      syncHUD();
-      renderTrophiesDrawer();
+    function releaseToyToPit(toy, message) {
+      if (!toy) return;
+      const targetPos = randomPitPosition(true);
+      toy.x = targetPos.x;
+      toy.z = targetPos.z;
+      toy.mesh.position.set(toy.x, CHAMBER.floorY, toy.z);
+      toy.mesh.rotation.z = 0;
+      toy.mesh.rotation.x = 0;
+      fallingToys.push({
+        toy,
+        vy: 0,
+        startY: CHAMBER.floorY + 1.15
+      });
+      toy.mesh.position.y = CHAMBER.floorY + 1.15;
+      SoundFX.slip();
+      showToast(message);
     }
 
-    function renderTrophiesDrawer() {
+    function renderTrophies() {
       ui.trophyList.innerHTML = '';
-      if (state.trophies.length === 0) {
+      if (!state.trophies.length) {
         ui.trophyList.appendChild(ui.emptyTrophyHint);
         return;
       }
 
-      state.trophies.forEach((item, idx) => {
+      state.trophies.forEach((t) => {
         const card = document.createElement('div');
-        card.className =
-          'bg-slate-800/90 border border-white/10 rounded-2xl p-2.5 flex items-center gap-2.5 ' +
-          (idx === 0 ? 'pop-badge border-pink-400/50' : '');
+        card.className = 'pop-badge bg-slate-800/90 border border-white/10 rounded-2xl p-2.5 flex items-center gap-2.5';
         card.innerHTML = `
-          <span class="text-2xl">${item.icon}</span>
+          <div class="w-10 h-10 rounded-xl bg-slate-950/80 flex items-center justify-center text-xl shrink-0">${t.icon}</div>
           <div class="min-w-0">
-            <div class="text-xs font-bold text-white truncate">${item.name}</div>
-            <div class="text-[11px] font-semibold text-amber-300">+${item.points} очков</div>
+            <div class="text-xs font-bold text-white truncate">${t.name}</div>
+            <div class="text-[11px] font-semibold text-amber-300">+${t.points} очков</div>
           </div>
         `;
         ui.trophyList.appendChild(card);
       });
     }
 
-    // --- 6. ИГРОВОЙ ЦИКЛ ---
-    let lastTime = performance.now();
+    function awardToy(toy) {
+      state.trophies.unshift({
+        name: toy.spec.name,
+        icon: toy.spec.icon,
+        points: toy.spec.points
+      });
+      state.score += toy.spec.points;
+      SoundFX.win();
+      spawnCelebration3D(CHAMBER.chuteCenter.x, CHAMBER.floorY + 0.35, CHAMBER.chuteCenter.z);
+      showToast(`Поймано: ${toy.spec.icon} ${toy.spec.name} (+${toy.spec.points})`);
+      setStatus(`Трофей: ${toy.spec.name}!`);
 
-    function updateGame(now) {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
+      // Заменяем пойманную игрушку новой в витрине
+      if (toy.mesh && toy.mesh.parent) {
+        toy.mesh.parent.remove(toy.mesh);
+      }
+      disposeObject3D(toy.mesh);
+      toys3D = toys3D.filter((item) => item !== toy);
 
-      const limitX = CHAMBER.width * 0.39;
-      const limitZ = CHAMBER.depth * 0.39;
+      const nextSpec = TOY_CATALOG[Math.floor(Math.random() * TOY_CATALOG.length)];
+      const nextPos = randomPitPosition(true);
+      toys3D.push(spawnSingleToy(nextSpec, nextPos));
 
+      renderTrophies();
+      syncHUD();
+    }
+
+    function updateCraneAndPhysics(dt, elapsed) {
+      if (!hasThree || !scene) return;
+
+      // 1. Управление в состоянии IDLE
       if (state.phase === 'IDLE') {
-        const goLeft = state.held.has('left') || state.keys.has('ArrowLeft') || state.keys.has('KeyA');
-        const goRight = state.held.has('right') || state.keys.has('ArrowRight') || state.keys.has('KeyD');
-        const goBack = state.held.has('back') || state.keys.has('ArrowUp') || state.keys.has('KeyW');
-        const goFront = state.held.has('front') || state.keys.has('ArrowDown') || state.keys.has('KeyS');
+        let moveX = 0;
+        let moveZ = 0;
 
-        const moveSpeed = 2.65;
-        let moved = false;
+        if (state.keys.has('ArrowLeft') || state.keys.has('KeyA') || state.held.has('left')) moveX -= 1;
+        if (state.keys.has('ArrowRight') || state.keys.has('KeyD') || state.held.has('right')) moveX += 1;
+        // Вверх/W или ▲ двигает вглубь витрины (-Z), Вниз/S или ▼ — ближе к экрану (+Z)
+        if (state.keys.has('ArrowUp') || state.keys.has('KeyW') || state.held.has('back')) moveZ -= 1;
+        if (state.keys.has('ArrowDown') || state.keys.has('KeyS') || state.held.has('front')) moveZ += 1;
 
-        if (goLeft) { state.clawX -= moveSpeed * dt; moved = true; }
-        if (goRight) { state.clawX += moveSpeed * dt; moved = true; }
-        if (goBack) { state.clawZ -= moveSpeed * dt; moved = true; }
-        if (goFront) { state.clawZ += moveSpeed * dt; moved = true; }
+        if (moveX !== 0 || moveZ !== 0) {
+          const speed = 2.65;
+          const maxX = CHAMBER.width * 0.4;
+          const maxZ = CHAMBER.depth * 0.4;
+          state.clawX = Math.max(-maxX, Math.min(maxX, state.clawX + moveX * speed * dt));
+          state.clawZ = Math.max(-maxZ, Math.min(maxZ, state.clawZ + moveZ * speed * dt));
 
-        state.clawX = Math.max(-limitX, Math.min(limitX, state.clawX));
-        state.clawZ = Math.max(-limitZ, Math.min(limitZ, state.clawZ));
-
-        if (moved && now - state.lastStepTime > 130) {
-          SoundFX.move();
-          state.lastStepTime = now;
+          if (elapsed - state.lastStepTime > 0.14) {
+            state.lastStepTime = elapsed;
+            SoundFX.move();
+          }
         }
-      } else if (state.phase === 'DESCENDING') {
-        state.cableLen += 2.6 * dt;
+      }
+
+      // 2. Опускание клешни
+      if (state.phase === 'DESCENDING') {
+        state.cableLen += 2.35 * dt;
         if (state.cableLen >= state.maxCable) {
           state.cableLen = state.maxCable;
           state.phase = 'GRABBING';
-          state.phaseTimer = 0.25;
+          state.phaseTimer = 0;
           setProngsOpen(false);
           SoundFX.claw();
-          evaluateGrab();
+          setStatus('Сжимаем клешню...');
         }
-      } else if (state.phase === 'GRABBING') {
-        state.phaseTimer -= dt;
-        if (state.phaseTimer <= 0) {
-          state.phase = 'LIFTING';
-          setStatus('Поднимаем клешню...');
-        }
-      } else if (state.phase === 'LIFTING') {
-        state.cableLen -= 1.85 * dt;
+      }
 
-        if (state.grabbed && !state.grabbed.droppedEarly) {
-          const { toy, holdChance } = state.grabbed;
-          const progress = 1 - (state.cableLen - state.minCable) / (state.maxCable - state.minCable);
-
-          if (progress > 0.25 && progress < 0.78 && Math.random() > Math.pow(holdChance, dt * 1.5)) {
-            state.grabbed.droppedEarly = true;
-            setProngsOpen(true);
-            SoundFX.slip();
-            setStatus(`${toy.spec.name} выскользнул!`);
+      // 3. Сжатие и проверка захвата
+      if (state.phase === 'GRABBING') {
+        state.phaseTimer += dt;
+        if (state.phaseTimer >= 0.36) {
+          const { toy, dist } = findClosestToy();
+          if (toy) {
+            const centerBonus = Math.max(0, 1 - dist / (toy.spec.radius + 0.32));
+            const holdChance = Math.min(0.95, Math.max(0.32, 0.88 - toy.spec.weight * 0.55 + centerBonus * 0.25));
+            if (Math.random() <= holdChance) {
+              state.grabbed = toy;
+              setStatus(`Захват: ${toy.spec.name}! Тянем...`);
+            } else {
+              releaseToyToPit(toy, 'Игрушка выскользнула!');
+              setStatus('Упустили! Попробуй точнее');
+            }
           } else {
-            toy.x = state.clawX;
-            toy.z = state.clawZ;
-            toy.y = CHAMBER.railY - state.cableLen - 0.58;
-            toy.mesh.rotation.z = Math.sin(now * 0.012) * 0.16;
+            setStatus('Мимо — тянем клешню вверх');
           }
+          state.phase = 'LIFTING';
         }
+      }
 
-        if (state.grabbed && state.grabbed.droppedEarly) {
-          const { toy } = state.grabbed;
-          toy.y -= 4.8 * dt;
-          toy.mesh.rotation.x += 5.0 * dt;
-          if (toy.y <= CHAMBER.floorY) {
-            toy.y = CHAMBER.floorY;
-            toy.mesh.rotation.set(0, toy.mesh.rotation.y, 0);
-            state.grabbed = null;
-          }
+      // 4. Подъём троса вверх
+      if (state.phase === 'LIFTING') {
+        const liftSpeed = state.grabbed ? 1.55 : 2.15;
+        state.cableLen -= liftSpeed * dt;
+
+        // Шанс соскользнуть при подъёме тяжёлой игрушки
+        if (state.grabbed && Math.random() < state.grabbed.spec.weight * 0.22 * dt) {
+          const slipped = state.grabbed;
+          state.grabbed = null;
+          setProngsOpen(true);
+          releaseToyToPit(slipped, `${slipped.spec.name} сорвался на подъёме!`);
         }
 
         if (state.cableLen <= state.minCable) {
           state.cableLen = state.minCable;
-          if (state.grabbed && !state.grabbed.droppedEarly) {
+          if (state.grabbed) {
             state.phase = 'TO_CHUTE';
-            setStatus('Несём к окну выдачи...');
+            setStatus('Ведём к окну выдачи...');
           } else {
-            state.phase = 'IDLE';
             setProngsOpen(true);
+            state.phase = 'IDLE';
             setStatus('Наведи клешню на игрушку');
             syncHUD();
           }
         }
-      } else if (state.phase === 'TO_CHUTE') {
-        const targetX = CHAMBER.chuteCenter.x;
-        const targetZ = CHAMBER.chuteCenter.z;
-        const dx = targetX - state.clawX;
-        const dz = targetZ - state.clawZ;
+      }
+
+      // 5. Перемещение к окну выдачи
+      if (state.phase === 'TO_CHUTE') {
+        const tx = CHAMBER.chuteCenter.x;
+        const tz = CHAMBER.chuteCenter.z;
+        const dx = tx - state.clawX;
+        const dz = tz - state.clawZ;
         const dist = Math.hypot(dx, dz);
-        const speed = 2.6;
+        const moveSpeed = 2.1;
 
-        if (dist > 0.05) {
-          const step = Math.min(dist, speed * dt);
-          state.clawX += (dx / dist) * step;
-          state.clawZ += (dz / dist) * step;
-        } else {
-          state.clawX = targetX;
-          state.clawZ = targetZ;
-          state.phase = 'DROPPING';
-          state.phaseTimer = 0.22;
+        if (state.grabbed && Math.random() < state.grabbed.spec.weight * 0.16 * dt) {
+          const slipped = state.grabbed;
+          state.grabbed = null;
           setProngsOpen(true);
-        }
-
-        if (state.grabbed && !state.grabbed.droppedEarly) {
-          const { toy } = state.grabbed;
-          toy.x = state.clawX;
-          toy.z = state.clawZ;
-          toy.y = CHAMBER.railY - state.cableLen - 0.58;
-        }
-      } else if (state.phase === 'DROPPING') {
-        if (state.grabbed && !state.grabbed.droppedEarly) {
-          const { toy } = state.grabbed;
-          toy.y -= 5.2 * dt;
-          toy.mesh.rotation.x += 6.5 * dt;
-
-          if (toy.y <= CHAMBER.floorY - 0.35) {
-            SoundFX.win();
-            spawnCelebration3D(CHAMBER.chuteCenter.x, CHAMBER.floorY + 0.35, CHAMBER.chuteCenter.z);
-            recordCaughtToy(toy.spec);
-            setStatus(`Поймано: ${toy.spec.name} (+${toy.spec.points})!`);
-            showToast(`🏆 +${toy.spec.name} (${toy.spec.points} очков)`);
-
-            if (toy.mesh.parent) toy.mesh.parent.remove(toy.mesh);
-            toys3D = toys3D.filter((t) => t.id !== toy.id);
-            state.grabbed = null;
-
-            // Пополняем новой игрушкой в другом месте витрины
-            const replacementSpec = TOY_CATALOG[Math.floor(Math.random() * TOY_CATALOG.length)];
-            toys3D.push(spawnSingleToy(replacementSpec, randomPitPosition(true)));
-
-            state.phase = 'IDLE';
-            syncHUD();
-          }
+          releaseToyToPit(slipped, 'Сорвался по пути к выдаче!');
+          state.phase = 'IDLE';
+          setStatus('Наведи клешню на игрушку');
+          syncHUD();
+        } else if (dist <= moveSpeed * dt + 0.04) {
+          state.clawX = tx;
+          state.clawZ = tz;
+          state.phase = 'DROPPING';
+          state.phaseTimer = 0;
+          setProngsOpen(true);
+          setStatus('Выдача трофея!');
         } else {
+          state.clawX += (dx / dist) * moveSpeed * dt;
+          state.clawZ += (dz / dist) * moveSpeed * dt;
+        }
+      }
+
+      // 6. Сброс в окно выдачи
+      if (state.phase === 'DROPPING') {
+        state.phaseTimer += dt;
+        if (state.phaseTimer >= 0.42) {
+          if (state.grabbed) {
+            const won = state.grabbed;
+            state.grabbed = null;
+            awardToy(won);
+          }
           state.phase = 'IDLE';
           syncHUD();
         }
       }
 
-      // Обновляем позиции 3D-клешни и игрушек
-      if (hasThree && renderer && scene && camera) {
-        trolleyXGroup.position.x = state.clawX;
-        clawGroup.position.z = state.clawZ;
-        cableMesh.scale.y = state.cableLen;
-        clawGroup.userData.head.position.y = -state.cableLen;
+      // Обновление позиций каретки, троса и прицела
+      trolleyXGroup.position.x = state.clawX;
+      clawGroup.position.z = state.clawZ;
+      cableMesh.scale.y = state.cableLen;
+      clawGroup.userData.head.position.y = -state.cableLen;
 
-        for (const toy of toys3D) {
-          const isHeld = state.grabbed && state.grabbed.toy.id === toy.id && !state.grabbed.droppedEarly;
-          toy.mesh.position.set(toy.x, toy.y, toy.z);
-          if (!isHeld && toy.y <= CHAMBER.floorY + 0.01) {
-            toy.mesh.position.y = CHAMBER.floorY + Math.sin(now * 0.0024 + toy.phaseOffset) * 0.018;
-          }
-        }
+      if (aimRing && aimBeam) {
+        aimRing.position.x = state.clawX;
+        aimRing.position.z = state.clawZ;
+        const pulse = 1 + Math.sin(elapsed * 6) * 0.08;
+        aimRing.scale.set(pulse, pulse, 1);
 
-        for (let i = particles3D.length - 1; i >= 0; i--) {
-          const p = particles3D[i];
-          p.life -= dt;
-          p.vy -= 7.5 * dt;
-          p.mesh.position.x += p.vx * dt;
-          p.mesh.position.y += p.vy * dt;
-          p.mesh.position.z += p.vz * dt;
-          p.mesh.rotation.x += 6 * dt;
-          p.mesh.rotation.y += 6 * dt;
-          if (p.life <= 0) {
-            scene.remove(p.mesh);
-            particles3D.splice(i, 1);
-          }
-        }
-
-        renderer.render(scene, camera);
+        aimBeam.position.x = state.clawX;
+        aimBeam.position.z = state.clawZ;
+        aimBeam.visible = state.phase === 'IDLE';
       }
 
-      requestAnimationFrame(updateGame);
+      // Обновление захваченной игрушки
+      if (state.grabbed) {
+        const headWorldY = CHAMBER.railY - state.cableLen - 0.34;
+        state.grabbed.x = state.clawX;
+        state.grabbed.z = state.clawZ;
+        state.grabbed.y = headWorldY;
+        state.grabbed.mesh.position.set(state.grabbed.x, state.grabbed.y, state.grabbed.z);
+        state.grabbed.mesh.rotation.z = Math.sin(elapsed * 8) * 0.14;
+        state.grabbed.mesh.rotation.x = Math.cos(elapsed * 7) * 0.1;
+      }
+
+      // Падение сорвавшихся игрушек обратно на пол
+      for (let i = fallingToys.length - 1; i >= 0; i--) {
+        const item = fallingToys[i];
+        item.vy -= 14.5 * dt;
+        item.toy.mesh.position.y += item.vy * dt;
+        if (item.toy.mesh.position.y <= CHAMBER.floorY) {
+          item.toy.mesh.position.y = CHAMBER.floorY;
+          fallingToys.splice(i, 1);
+        }
+      }
+
+      // Лёгкое покачивание игрушек в витрине
+      toys3D.forEach((toy) => {
+        if (toy !== state.grabbed && !fallingToys.some((f) => f.toy === toy)) {
+          toy.mesh.rotation.y += Math.sin(elapsed * 1.4 + toy.phaseOffset) * 0.004;
+        }
+      });
+
+      // Частицы при выигрыше
+      for (let i = particles3D.length - 1; i >= 0; i--) {
+        const p = particles3D[i];
+        p.life -= dt;
+        p.vy -= 7.5 * dt;
+        p.mesh.position.x += p.vx * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.position.z += p.vz * dt;
+        p.mesh.rotation.x += 6 * dt;
+        p.mesh.rotation.y += 6 * dt;
+        if (p.life <= 0) {
+          scene.remove(p.mesh);
+          disposeObject3D(p.mesh);
+          particles3D.splice(i, 1);
+        }
+      }
     }
 
-    // --- 7. ПРИВЯЗКА КНОПОК, КАСАНИЙ И КЛАВИАТУРЫ ---
-    function bindHoldControl(el, code) {
+    function bindHoldButton(el, keyName) {
+      if (!el) return;
       const down = (e) => {
         e.preventDefault();
-        state.held.add(code);
+        state.held.add(keyName);
         el.classList.add('is-active');
       };
       const up = () => {
-        state.held.delete(code);
+        state.held.delete(keyName);
         el.classList.remove('is-active');
       };
       el.addEventListener('pointerdown', down);
       el.addEventListener('pointerup', up);
-      el.addEventListener('pointerleave', up);
       el.addEventListener('pointercancel', up);
+      el.addEventListener('pointerleave', up);
     }
 
-    bindHoldControl(document.getElementById('ctrlLeft'), 'left');
-    bindHoldControl(document.getElementById('ctrlRight'), 'right');
-    bindHoldControl(document.getElementById('ctrlBack'), 'back');
-    bindHoldControl(document.getElementById('ctrlFront'), 'front');
+    function bindEvents() {
+      bindHoldButton(document.getElementById('ctrlLeft'), 'left');
+      bindHoldButton(document.getElementById('ctrlRight'), 'right');
+      bindHoldButton(document.getElementById('ctrlBack'), 'back');
+      bindHoldButton(document.getElementById('ctrlFront'), 'front');
 
-    ui.ctrlGrab.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      ui.ctrlGrab.classList.add('is-active');
-      setTimeout(() => ui.ctrlGrab.classList.remove('is-active'), 140);
-      beginGrabSequence();
-    });
+      ui.ctrlGrab.addEventListener('click', startGrabSequence);
 
-    ui.coinBtn.addEventListener('click', () => {
-      state.coins += 1;
-      SoundFX.coin();
-      syncHUD();
-      setStatus('Монета добавлена! Наводи клешню');
-      showToast('🪙 +1 монета');
-    });
+      ui.coinBtn.addEventListener('click', () => {
+        state.coins += 3;
+        SoundFX.coin();
+        showToast('+3 монеты добавлено!');
+        syncHUD();
+      });
 
-    ui.cam34Btn.addEventListener('click', () => {
-      state.cameraMode = '34';
-      ui.cam34Btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition cursor-pointer';
-      ui.camSideBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-cyan-200 hover:bg-white/10 transition cursor-pointer';
-      applyCameraPreset();
-    });
+      ui.soundBtn.addEventListener('click', () => {
+        const muted = SoundFX.toggle();
+        ui.soundEmoji.textContent = muted ? '🔇' : '🔊';
+        showToast(muted ? 'Звук выключен' : 'Звук включён');
+      });
 
-    ui.camSideBtn.addEventListener('click', () => {
-      state.cameraMode = 'SIDE';
-      ui.camSideBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-400 text-slate-950 transition cursor-pointer';
-      ui.cam34Btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-cyan-200 hover:bg-white/10 transition cursor-pointer';
-      applyCameraPreset();
-    });
+      ui.camFrontBtn.addEventListener('click', () => {
+        state.cameraMode = 'FRONT';
+        applyCameraPreset();
+        setStatus('Вид спереди');
+      });
 
-    ui.trophiesDrawerBtn.addEventListener('click', () => {
-      renderTrophiesDrawer();
-      ui.trophyDrawer.classList.remove('hidden');
-    });
+      ui.cam34Btn.addEventListener('click', () => {
+        state.cameraMode = '34';
+        applyCameraPreset();
+        setStatus('Ракурс 3/4');
+      });
 
-    ui.closeDrawerBtn.addEventListener('click', () => {
-      ui.trophyDrawer.classList.add('hidden');
-    });
+      ui.camSideBtn.addEventListener('click', () => {
+        state.cameraMode = 'SIDE';
+        applyCameraPreset();
+        setStatus('Боковой вид глубины');
+      });
 
-    ui.trophyDrawer.addEventListener('click', (e) => {
-      if (e.target === ui.trophyDrawer) ui.trophyDrawer.classList.add('hidden');
-    });
+      ui.trophiesDrawerBtn.addEventListener('click', () => {
+        renderTrophies();
+        ui.trophyDrawer.classList.remove('hidden');
+      });
 
-    ui.respawnToysBtn.addEventListener('click', () => {
-      populateToys(15);
-      SoundFX.coin();
-      showToast('Игрушки перемешаны!');
-    });
+      ui.closeDrawerBtn.addEventListener('click', () => {
+        ui.trophyDrawer.classList.add('hidden');
+      });
 
-    ui.resetProgressBtn.addEventListener('click', () => {
-      state.coins = 5;
-      state.score = 0;
-      state.trophies = [];
-      state.phase = 'IDLE';
-      state.cableLen = state.minCable;
-      state.grabbed = null;
-      setProngsOpen(true);
-      populateToys(15);
-      renderTrophiesDrawer();
-      syncHUD();
-      setStatus('Прогресс сброшен');
-      showToast('Сброс выполнен');
-    });
+      ui.trophyDrawer.addEventListener('click', (e) => {
+        if (e.target === ui.trophyDrawer) {
+          ui.trophyDrawer.classList.add('hidden');
+        }
+      });
 
-    ui.soundBtn.addEventListener('click', () => {
-      const muted = SoundFX.toggle();
-      ui.soundEmoji.textContent = muted ? '🔇' : '🔊';
-      showToast(muted ? 'Звук выключен' : 'Звук включён');
-    });
+      ui.respawnToysBtn.addEventListener('click', () => {
+        if (state.phase !== 'IDLE') {
+          showToast('Дождись окончания хода');
+          return;
+        }
+        populateToys(15);
+        showToast('Игрушки перемешаны!');
+      });
 
-    window.addEventListener('keydown', (e) => {
-      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) {
-        e.preventDefault();
+      ui.resetProgressBtn.addEventListener('click', () => {
+        if (state.phase !== 'IDLE') {
+          showToast('Дождись окончания хода');
+          return;
+        }
+        state.coins = 5;
+        state.score = 0;
+        state.trophies = [];
+        populateToys(15);
+        renderTrophies();
+        syncHUD();
+        showToast('Прогресс сброшен');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        state.keys.add(e.code);
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          startGrabSequence();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        state.keys.delete(e.code);
+      });
+
+      window.addEventListener('blur', () => {
+        state.held.clear();
+        state.keys.clear();
+        document.querySelectorAll('.dpad-btn.is-active').forEach((b) => b.classList.remove('is-active'));
+      });
+
+      window.addEventListener('resize', () => {
+        if (!renderer || !camera) return;
+        const w = Math.max(240, ui.viewport.clientWidth);
+        const h = Math.max(240, ui.viewport.clientHeight);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+    }
+
+    initThreeScene();
+    bindEvents();
+    syncHUD();
+
+    let prevTime = performance.now();
+    const startTime = prevTime;
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
+      const elapsed = (now - startTime) / 1000;
+      prevTime = now;
+
+      updateCraneAndPhysics(dt, elapsed);
+
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
       }
-      state.keys.add(e.code);
-      if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat) {
-        beginGrabSequence();
-      }
-    });
+    }
 
-    window.addEventListener('keyup', (e) => {
-      state.keys.delete(e.code);
-    });
-
-    window.addEventListener('resize', () => {
-      if (!renderer || !camera) return;
-      const w = Math.max(240, ui.viewport.clientWidth);
-      const h = Math.max(240, ui.viewport.clientHeight);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    });
-
-    // --- 8. СТАРТ ---
-    window.addEventListener('DOMContentLoaded', () => {
-      initThreeScene();
-      setProngsOpen(true);
-      syncHUD();
-      requestAnimationFrame(updateGame);
-    });
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
